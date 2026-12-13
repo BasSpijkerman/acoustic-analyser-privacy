@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spectrum analyzer, spectrogram and decibel meter for iPhone | Resonote</title>
+<meta name="description" content="A free spectrum analyzer and spectrogram for iPhone. See every frequency, tap a peak for its note and hear it as a tone. Decibel meter with A, C and Z weighting, Leq, octave bands and NR/NC ratings.">
+<link rel="canonical" href="https://basspijkerman.github.io/acoustic-analyser-privacy/spectrum-analyzer.html">
+<link rel="icon" href="images/icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Resonote">
+<meta property="og:title" content="Spectrum analyzer, spectrogram and decibel meter for iPhone | Resonote">
+<meta property="og:description" content="A free spectrum analyzer and spectrogram for iPhone. See every frequency, tap a peak for its note and hear it as a tone. Decibel meter with A, C and Z weighting, Leq, octave bands and NR/NC ratings.">
+<meta property="og:url" content="https://basspijkerman.github.io/acoustic-analyser-privacy/spectrum-analyzer.html">
+<meta property="og:image" content="https://basspijkerman.github.io/acoustic-analyser-privacy/images/spectrum.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Resonote", "alternateName": "Resonote: Tuner & Spectrum", "operatingSystem": "iOS", "applicationCategory": "MusicApplication", "description": "A free spectrum analyzer and spectrogram for iPhone. See every frequency, tap a peak for its note and hear it as a tone. Decibel meter with A, C and Z weighting, Leq, octave bands and NR/NC ratings.", "url": "https://basspijkerman.github.io/acoustic-analyser-privacy/spectrum-analyzer.html", "downloadUrl": "https://apps.apple.com/app/id6804463455", "image": "https://basspijkerman.github.io/acoustic-analyser-privacy/images/icon.png", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is there a free spectrum analyzer app for iPhone?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Resonote is free, with no ads and no account. It shows a live spectrum, a spectrogram, and a decibel meter."}}, {"@type": "Question", "name": "What is the difference between a spectrum and a spectrogram?", "acceptedAnswer": {"@type": "Answer", "text": "A spectrum shows how loud each frequency is right now. A spectrogram shows how that changes over time: time runs along one axis, frequency along the other, and colour shows loudness."}}, {"@type": "Question", "name": "Is the decibel reading accurate?", "acceptedAnswer": {"@type": "Answer", "text": "Relative readings are good: you can compare before and after. Absolute dB SPL depends on the microphone. Until you calibrate, Resonote shows an estimate and tells you how far off it may be. For absolute levels, calibrate with a measurement microphone's calibration file, its sensitivity in mV/Pa, or a sound calibrator. It is a useful meter, not a certified one."}}, {"@type": "Question", "name": "What are A, C and Z weighting?", "acceptedAnswer": {"@type": "Answer", "text": "They are standard filters. A weighting follows how the ear hears quiet sounds. C weighting is flatter and is used for loud sounds. Z weighting is flat, with no filter. Tap the dB unit to change."}}, {"@type": "Question", "name": "What are Fast, Slow and Leq?", "acceptedAnswer": {"@type": "Answer", "text": "Fast and Slow are how quickly the meter follows changes (about a second for Slow, an eighth of a second for Fast). Leq is the average level over time. Lmax is the highest level reached and L90 is the level exceeded 90% of the time."}}, {"@type": "Question", "name": "Can I record what the microphone hears?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Record the raw microphone signal as a lossless WAV file, at the phone's own sample rate. The files are in the Files app."}}, {"@type": "Question", "name": "Does it use the iPhone's voice processing?", "acceptedAnswer": {"@type": "Answer", "text": "No. Resonote switches off the voice processing iOS normally applies to the microphone, so the levels are what the microphone really picks up. It also works with wired or USB measurement microphones."}}]}</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="brand" href="index.html"><img src="images/icon.png" width="32" height="32" alt="">Resonote</a>
+<nav aria-label="Main"><a href="index.html">Home</a><a href="tuner.html">Tuner</a><a href="timpani-tuner.html">Timpani</a><a href="spectrum-analyzer.html" aria-current="page">Spectrum</a><a href="room-reverb.html">Reverb</a></nav>
+</div></header>
+<main class="wrap">
+<h1>Spectrum analyzer, spectrogram and decibel meter</h1>
+<p class="lead">See what a sound is made of, tap a peak to hear it, and measure how loud it is.</p>
+<p><a class="btn" href="https://apps.apple.com/app/id6804463455">Download on the App Store</a></p><figure><img src="images/spectrum.jpg" width="330" height="717" loading="lazy" alt="Resonote spectrum chart of a note at 440 Hz with its harmonics marked as peaks"></figure>
+<h2>Live spectrum</h2>
+<ul>
+<li>A live spectrum from 20 Hz up, with the main peaks marked.</li>
+<li><strong>Tap a peak</strong> for its frequency, its note name, its cents and its harmonics.</li>
+<li><strong>Hear any peak as a pure tone</strong>, made louder where the ear is less sensitive.</li>
+<li>Pinch to zoom: the zoomed chart resolves down to 0.7 Hz.</li>
+<li>Choose narrowband, or 1/1, 1/3, 1/6 or 1/12 octave bands (IEC 61260).</li>
+<li>FFT size from 512 to 8192. Low-frequency detail gives finer bins in the bass.</li>
+<li>Keep a reference spectrum on screen to compare before and after.</li>
+<li>Turn the phone sideways for taller charts and a five-second waterfall.</li>
+</ul>
+<h2>Spectrogram</h2>
+<p>Switch from Spectrum to Spectrogram to see the sound over time. Use a log, linear or piano keyboard axis, and one of six colour scales. The piano axis shows one key per semitone, so you can read a melody or a harmonic series by eye.</p>
+<figure><img src="images/spectrogram.jpg" width="330" height="717" loading="lazy" alt="Resonote spectrogram on a piano keyboard axis, showing notes as bright lines over time"></figure>
+<h2 id="meter">Decibel meter</h2>
+<ul>
+<li>dB SPL with A, C or Z weighting.</li>
+<li>Fast or Slow response, Leq, Lmax and L90.</li>
+<li>Octave and third-octave bands.</li>
+<li>NR and NC ratings of background noise.</li>
+<li>Prominent tones in third octaves, by the simplified method of ISO 1996-2 Annex K.</li>
+</ul>
+<figure><img src="images/sound-level.jpg" width="330" height="717" loading="lazy" alt="Resonote decibel meter showing 48.6 dB(A) with third-octave bars and an NR 44 rating"></figure>
+<h2>How accurate is the dB reading?</h2>
+<p>Uncalibrated, Resonote shows an estimate and tells you how far off it may be. To get closer, calibrate with your measurement microphone's calibration file, its sensitivity in mV/Pa, or a sound calibrator. Differences (before and after, here and there) are more reliable than absolute numbers.</p>
+<h2>Built to measure</h2>
+<p>On iPhone and iPad, Resonote switches off the voice processing iOS normally applies to the microphone, so the levels you see are what the microphone really picks up. It works with the built-in microphone and with wired or USB measurement microphones. You can also record the raw signal as a lossless WAV.</p>
+<section><h2>Questions people ask</h2><details><summary>Is there a free spectrum analyzer app for iPhone?</summary><p>Yes. Resonote is free, with no ads and no account. It shows a live spectrum, a spectrogram, and a decibel meter.</p></details><details><summary>What is the difference between a spectrum and a spectrogram?</summary><p>A spectrum shows how loud each frequency is right now. A spectrogram shows how that changes over time: time runs along one axis, frequency along the other, and colour shows loudness.</p></details><details><summary>Is the decibel reading accurate?</summary><p>Relative readings are good: you can compare before and after. Absolute dB SPL depends on the microphone. Until you calibrate, Resonote shows an estimate and tells you how far off it may be. For absolute levels, calibrate with a measurement microphone's calibration file, its sensitivity in mV/Pa, or a sound calibrator. It is a useful meter, not a certified one.</p></details><details><summary>What are A, C and Z weighting?</summary><p>They are standard filters. A weighting follows how the ear hears quiet sounds. C weighting is flatter and is used for loud sounds. Z weighting is flat, with no filter. Tap the dB unit to change.</p></details><details><summary>What are Fast, Slow and Leq?</summary><p>Fast and Slow are how quickly the meter follows changes (about a second for Slow, an eighth of a second for Fast). Leq is the average level over time. Lmax is the highest level reached and L90 is the level exceeded 90% of the time.</p></details><details><summary>Can I record what the microphone hears?</summary><p>Yes. Record the raw microphone signal as a lossless WAV file, at the phone's own sample rate. The files are in the Files app.</p></details><details><summary>Does it use the iPhone&#x27;s voice processing?</summary><p>No. Resonote switches off the voice processing iOS normally applies to the microphone, so the levels are what the microphone really picks up. It also works with wired or USB measurement microphones.</p></details></section>
+<section class="cta"><h2>Free on iPhone and iPad</h2>
+<p>Free, no ads, no account. All analysis happens on your phone.</p>
+<p><a class="btn" href="https://apps.apple.com/app/id6804463455">Download on the App Store</a></p>
+<p class="muted">Android: coming to Google Play.</p></section>
+</main>
+<footer class="site"><div class="wrap">
+<p><a href="index.html">Home</a> &middot; <a href="tuner.html">Tuner</a> &middot; <a href="timpani-tuner.html">Timpani tuner</a> &middot; <a href="spectrum-analyzer.html">Spectrum analyzer</a> &middot; <a href="room-reverb.html">Room reverb</a> &middot; <a href="privacy.html">Privacy</a> &middot; <a href="support.html">Support</a></p>
+<p>&copy; 2026 Resonote. No tracking, no cookies, no ads.</p>
+</div></footer>
+</body>
+</html>

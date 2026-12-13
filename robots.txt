@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://basspijkerman.github.io/acoustic-analyser-privacy/sitemap.xml
