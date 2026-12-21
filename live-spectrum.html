@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Online spectrum analyzer: free, live, in your browser | Resonote</title>
+<meta name="description" content="A free online spectrum analyzer and spectrogram. Live from your microphone, in your browser, with peak notes and tap-to-hear. No install, nothing uploaded.">
+<link rel="canonical" href="https://basspijkerman.github.io/acoustic-analyser-privacy/live-spectrum.html">
+<link rel="icon" href="images/icon.png">
+<meta name="theme-color" content="#050907">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Resonote">
+<meta property="og:title" content="Online spectrum analyzer: free, live, in your browser">
+<meta property="og:description" content="A free online spectrum analyzer and spectrogram. Live from your microphone, in your browser, with peak notes and tap-to-hear. No install, nothing uploaded.">
+<meta property="og:url" content="https://basspijkerman.github.io/acoustic-analyser-privacy/live-spectrum.html">
+<meta property="og:image" content="https://basspijkerman.github.io/acoustic-analyser-privacy/images/spectrum.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Resonote live spectrum", "url": "https://basspijkerman.github.io/acoustic-analyser-privacy/live-spectrum.html", "applicationCategory": "MultimediaApplication", "operatingSystem": "Any modern web browser", "browserRequirements": "Requires a microphone and the Web Audio API", "description": "A free online spectrum analyzer and spectrogram that runs in the browser: live from the microphone, peaks marked with their notes, any peak played as a pure tone. Nothing is uploaded.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "isPartOf": {"@type": "WebSite", "name": "Resonote", "url": "https://basspijkerman.github.io/acoustic-analyser-privacy/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is there a free online spectrum analyzer that uses my microphone?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Resonote's live spectrum runs in the browser: press Start, allow the microphone, and see the spectrum or a spectrogram live. It is free and needs no install or account."}}, {"@type": "Question", "name": "Is my sound recorded or uploaded?", "acceptedAnswer": {"@type": "Answer", "text": "No. The sound is analysed on the page, in your browser, and is neither stored nor sent anywhere."}}, {"@type": "Question", "name": "What does dBFS mean?", "acceptedAnswer": {"@type": "Answer", "text": "Decibels relative to full scale: 0 dBFS is the loudest sine the input can carry. It is a relative level. A browser cannot know how sensitive your microphone is, so it cannot show dB SPL. The Resonote app can, after calibration."}}, {"@type": "Question", "name": "Why does the browser show less than the app?", "acceptedAnswer": {"@type": "Answer", "text": "A browser gives a web page a fixed analysis and may still process the microphone. The app reads the raw microphone with the phone's voice processing off, calibrates to dB SPL, weights A, C or Z, zooms to 0.7 Hz and adds a tuner and a reverb meter."}}, {"@type": "Question", "name": "Which browsers work?", "acceptedAnswer": {"@type": "Answer", "text": "Recent Safari, Chrome, Edge and Firefox, on a computer or a phone. The page must be allowed to use the microphone."}}]}</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="brand" href="index.html"><img src="images/icon.png" width="30" height="30" alt="">Resonote</a>
+<nav aria-label="Main"><a href="tuner.html">Tuner</a><a href="timpani-tuner.html">Timpani</a><a href="spectrum-analyzer.html">Spectrum</a><a href="room-reverb.html">Reverb</a><a class="nav-try" href="live-spectrum.html" aria-current="page">Try it live</a></nav>
+</div></header>
+<main class="wrap">
+<span class="eyebrow">Free, in your browser</span>
+<h1>Online spectrum analyzer</h1>
+<p class="lead">See what your microphone hears, live: a spectrum or a spectrogram, the peaks marked with their notes. Tap a peak to hear it. No install, and the sound goes nowhere.</p>
+
+<div class="rs" data-rs-root data-view="spectrum">
+  <div class="rs-top">
+    <div class="rs-read">
+      <div><small>Level, dBFS</small><b data-rs="level">–</b></div>
+      <div><small>Peak</small><b data-rs="peak">–</b></div>
+      <div><small>Note</small><b class="note" data-rs="note">–</b></div>
+    </div>
+    <div class="rs-controls">
+      <div class="seg" role="group" aria-label="View"><button type="button" data-rs-view="spectrum" aria-pressed="true">Spectrum</button><button type="button" data-rs-view="spectrogram" aria-pressed="false">Spectrogram</button></div>
+      <select data-rs="a4" aria-label="Concert pitch"><option value="440">A4 440</option><option value="441">A4 441</option><option value="442">A4 442</option><option value="443">A4 443</option><option value="415">A4 415</option></select>
+      <button type="button" class="rs-btn" data-rs="pause" aria-pressed="false">Pause</button>
+    </div>
+  </div>
+  <div class="rs-chart-wrap">
+    <canvas class="rs-chart" role="img" aria-label="Live spectrum of the microphone"></canvas>
+    <div class="rs-start">
+      <button type="button" class="btn" data-rs="start"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>Start the microphone</button>
+      <p>Your browser asks for the microphone. The sound is analysed on this page and goes nowhere.</p>
+    </div>
+  </div>
+  <div class="rs-foot"><span data-rs="status">A demo is shown. Start the microphone to see your own sound.</span><span data-rs="rate"></span></div>
+</div>
+<div class="rs-promo">
+  <p><strong>On iPhone or iPad?</strong> The free Resonote app does this properly: dB SPL with calibration, A/C/Z weighting, octave bands, zoom to 0.7 Hz, a tuner for more than thirty instruments, and room reverb.</p>
+  <a class="btn" href="https://apps.apple.com/app/id6804463455">Get the app</a>
+</div>
+
+<div class="narrow">
+<h2>How to use it</h2>
+<ol>
+<li>Press <strong>Start the microphone</strong> and allow it when the browser asks.</li>
+<li>Sing, whistle or play a note. The loudest peak is labelled with its frequency and note; the other peaks are marked in orange.</li>
+<li><strong>Tap or click a peak</strong> to hear it as a pure tone and read its note and cents.</li>
+<li>Switch to <strong>Spectrogram</strong> to see the sound over time: frequency up, time to the left, brighter is louder.</li>
+<li>Set your concert pitch (440, 442, 415…) to read notes against it. <strong>Pause</strong> freezes the picture.</li>
+</ol>
+
+<h2>What you are looking at</h2>
+<p>A spectrum shows how loud each frequency is right now. A note is a stack of peaks: the lowest is the note you hear, the others are its overtones at two, three, four times its frequency. A spectrogram shows the same over time, so a melody becomes a line that steps up and down.</p>
+<table>
+<caption class="sr">How this page analyses sound</caption>
+<tr><th scope="row">Analysis</th><td>8192-point FFT with a Blackman window, from the browser's Web Audio API; levels averaged in power over about 0.15 s.</td></tr>
+<tr><th scope="row">Levels</th><td>dBFS: a full-scale sine reads 0 dBFS, the same convention as the app. Relative only; a browser cannot know your microphone's sensitivity.</td></tr>
+<tr><th scope="row">Frequency axis</th><td>Logarithmic, 20 Hz to 20 kHz (or half the sample rate).</td></tr>
+<tr><th scope="row">Peaks</th><td>Up to six, each at least 10 dB above its surroundings, refined between bins.</td></tr>
+<tr><th scope="row">Microphone</th><td>The page asks the browser to switch echo cancellation, noise suppression and automatic gain off. Not every browser obeys.</td></tr>
+</table>
+
+<h2>This page or the app?</h2>
+<table>
+<caption class="sr">The browser page compared with the app</caption>
+<tr><th scope="row">This page</th><td>A quick look at a sound on any computer or phone. Free, nothing to install.</td></tr>
+<tr><th scope="row">The app</th><td>Measuring. The raw microphone with iOS voice processing off, dB SPL with calibration, A/C/Z weighting, Fast/Slow, Leq, octave bands, NR/NC ratings, zoom to 0.7 Hz, recording to WAV, a <a href="tuner.html">tuner</a> that knows your instrument, and <a href="room-reverb.html">room reverb</a> from a clap. Also free, no ads. <a href="spectrum-analyzer.html">More about the app's spectrum</a>.</td></tr>
+</table>
+
+<section><h2>Questions people ask</h2>
+<details><summary>Is there a free online spectrum analyzer that uses my microphone?</summary><p>Yes, this one. Press Start, allow the microphone, and see the spectrum or a spectrogram live. It is free and needs no install or account.</p></details>
+<details><summary>Is my sound recorded or uploaded?</summary><p>No. The sound is analysed on the page, in your browser, and is neither stored nor sent anywhere.</p></details>
+<details><summary>What does dBFS mean?</summary><p>Decibels relative to full scale: 0 dBFS is the loudest sine the input can carry. It is a relative level. A browser cannot know how sensitive your microphone is, so it cannot show dB SPL. The Resonote app can, after calibration.</p></details>
+<details><summary>Why does the browser show less than the app?</summary><p>A browser gives a web page a fixed analysis and may still process the microphone. The app reads the raw microphone with the phone's voice processing off, calibrates to dB SPL, weights A, C or Z, zooms to 0.7 Hz and adds a tuner and a reverb meter.</p></details>
+<details><summary>Which browsers work?</summary><p>Recent Safari, Chrome, Edge and Firefox, on a computer or a phone. The page must be allowed to use the microphone.</p></details>
+</section>
+</div>
+
+<section class="cta"><h2>Free on iPhone and iPad</h2>
+<p>No ads, no account. All analysis happens on your device.</p>
+<div class="actions"><a class="btn" href="https://apps.apple.com/app/id6804463455">Download on the App Store</a></div>
+<p class="muted">Android: coming to Google Play.</p></section>
+</main>
+<footer class="site"><div class="wrap">
+<div><a class="brand" href="index.html"><img src="images/icon.png" width="24" height="24" alt="">Resonote</a><p>&copy; 2026 Resonote. No tracking, no cookies, no ads.</p></div>
+<nav class="foot-links" aria-label="Footer"><a href="tuner.html">Tuner</a><a href="timpani-tuner.html">Timpani tuner</a><a href="spectrum-analyzer.html">Spectrum analyzer</a><a href="live-spectrum.html">Live spectrum</a><a href="room-reverb.html">Room reverb</a><a href="privacy.html">Privacy</a><a href="support.html">Support</a></nav>
+</div></footer>
+<script src="js/spectrum.js" defer></script>
+</body>
+</html>
