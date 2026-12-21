@@ -227,3 +227,16 @@ main.wrap{padding-top:34px}
 .doc h2{font-size:1.2rem;margin:30px 0 8px}
 .doc p,.doc li{color:var(--text2);line-height:1.65}
 .doc ul{padding-left:22px}
+
+/* Sponsor and contact */
+.sponsor{grid-template-columns:1fr 380px}
+.contact{position:sticky;top:84px;background:var(--surface);border:1px solid var(--line2);border-radius:20px;padding:22px 24px}
+.contact h2{margin:0 0 12px;font-size:1.3rem}
+.contact label{display:block;margin:0 0 12px;font-weight:600;font-size:.92rem;color:var(--text)}
+.contact input,.contact select,.contact textarea{display:block;width:100%;box-sizing:border-box;margin-top:5px;font:inherit;font-weight:400;color:var(--text);background:var(--bg2);border:1px solid var(--line2);border-radius:10px;padding:9px 11px}
+.contact textarea{resize:vertical}
+.contact :focus{outline:2px solid var(--accent);outline-offset:1px}
+.contact .missing{border-color:#ff6b6b}
+.contact .btn{margin:4px 0 10px}
+.small{font-size:.85rem}
+@media (max-width:860px){.sponsor{grid-template-columns:1fr}.contact{position:static}}
