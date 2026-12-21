@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<url><loc>https://basspijkerman.github.io/acoustic-analyser-privacy/</loc></url>
-<url><loc>https://basspijkerman.github.io/acoustic-analyser-privacy/tuner.html</loc></url>
-<url><loc>https://basspijkerman.github.io/acoustic-analyser-privacy/spectrum-analyzer.html</loc></url>
-<url><loc>https://basspijkerman.github.io/acoustic-analyser-privacy/room-reverb.html</loc></url>
-<url><loc>https://basspijkerman.github.io/acoustic-analyser-privacy/live-spectrum.html</loc></url>
-<url><loc>https://basspijkerman.github.io/acoustic-analyser-privacy/privacy.html</loc></url>
-<url><loc>https://basspijkerman.github.io/acoustic-analyser-privacy/support.html</loc></url>
+<url><loc>https://resonote.org/</loc></url>
+<url><loc>https://resonote.org/tuner.html</loc></url>
+<url><loc>https://resonote.org/spectrum-analyzer.html</loc></url>
+<url><loc>https://resonote.org/room-reverb.html</loc></url>
+<url><loc>https://resonote.org/live-spectrum.html</loc></url>
+<url><loc>https://resonote.org/privacy.html</loc></url>
+<url><loc>https://resonote.org/support.html</loc></url>
 </urlset>

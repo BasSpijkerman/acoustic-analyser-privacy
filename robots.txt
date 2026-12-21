@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://basspijkerman.github.io/acoustic-analyser-privacy/sitemap.xml
+Sitemap: https://resonote.org/sitemap.xml
