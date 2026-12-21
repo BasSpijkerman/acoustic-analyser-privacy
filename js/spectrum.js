@@ -14,6 +14,11 @@
   var DB_MIN = -110;
   var DB_MAX = 0;
   var F_MIN = 20;
+  var TAU_SPECTRUM = 0.35; // s: the trace's averaging, in power
+  var TAU_LEVEL = 0.5; // s: the level's averaging, in power
+  var READOUT_EVERY = 0.4; // s between updates of the figures above the chart
+  var CLEAR_DB = 20; // a peak this far over the levels around it is clear
+  var CLEAR_HOLD = 0.3; // s a clear peak must hold before it is named
   var NOTE_NAMES = ['C', 'C♯', 'D', 'E♭', 'E', 'F', 'F♯', 'G', 'A♭', 'A', 'B♭', 'B'];
   // The app's own spectrogram scale, dark form (lib/ui/colormap.dart).
   var RAMP = [
@@ -102,8 +107,6 @@
     Array.prototype.forEach.call(this.viewBtns, function (b) {
       b.addEventListener('click', function () { self.setView(b.getAttribute('data-rs-view')); });
     });
-    var a4 = this.root.querySelector('[data-rs=a4]');
-    if (a4) a4.addEventListener('change', function () { self.a4 = parseFloat(a4.value) || 440; });
     if (window.ResizeObserver) new ResizeObserver(function () { self.resize(); }).observe(this.canvas);
     else window.addEventListener('resize', function () { self.resize(); });
     this.canvas.addEventListener('pointermove', function (e) {
@@ -238,14 +241,15 @@
     this.specCol = sctx.createImageData(1, Math.max(1, sh));
   };
 
-  // One analyser reading, averaged in power (exponential, about 0.15 s).
-  Spectrum.prototype.read = function () {
+  // One analyser reading, averaged in power over TAU_SPECTRUM, whatever the
+  // frame rate.
+  Spectrum.prototype.read = function (dt) {
     var an = this.an;
     an.getFloatFrequencyData(this.raw);
     an.getFloatTimeDomainData(this.time);
     var n = this.bins;
     if (!this.power) this.power = new Float64Array(n);
-    var alpha = 0.35;
+    var alpha = 1 - Math.exp(-dt / TAU_SPECTRUM);
     for (var k = 0; k < n; k++) {
       var d = this.raw[k];
       var p = isFinite(d) ? Math.pow(10, (d + DB_OFFSET) / 10) : 1e-20;
@@ -255,8 +259,10 @@
     // Broadband level: the RMS of the last block, as dBFS of a sine's peak.
     var s = 0;
     for (var i = 0; i < this.time.length; i++) s += this.time[i] * this.time[i];
-    var rms = Math.sqrt(s / this.time.length);
-    this.levelDb = 20 * Math.log10(rms * Math.SQRT2 + 1e-12);
+    var ms = 2 * s / this.time.length; // a sine's peak squared
+    var b = 1 - Math.exp(-dt / TAU_LEVEL);
+    this.levelPow = this.levelPow == null ? ms : this.levelPow + b * (ms - this.levelPow);
+    this.levelDb = 10 * Math.log10(this.levelPow + 1e-24);
   };
 
   // A quiet, moving picture before the microphone is on: a sung A with its
@@ -299,7 +305,7 @@
       var den = a - 2 * b + c;
       var d = den !== 0 ? 0.5 * (a - c) / den : 0;
       d = Math.max(-0.5, Math.min(0.5, d));
-      cand.push({ hz: (k + d) * df, db: b - 0.25 * (a - c) * d });
+      cand.push({ hz: (k + d) * df, db: b - 0.25 * (a - c) * d, prom: v - floor });
     }
     cand.sort(function (x, y) { return y.db - x.db; });
     var kept = [];
@@ -311,6 +317,22 @@
       if (ok) kept.push(cand[i]);
     }
     this.peaks = kept;
+  };
+
+  // The peak named above the chart: the loudest, only once it is clear (well
+  // over the levels around it, and loud enough) and has held its place a
+  // moment. Otherwise none.
+  Spectrum.prototype.trackClear = function (dt) {
+    var top = this.peaks[0];
+    var clear = top && top.prom >= CLEAR_DB && top.db > -75 ? top : null;
+    if (clear && this.cand && Math.abs(Math.log2(clear.hz / this.cand.hz)) < 1 / 24) {
+      this.candFor += dt;
+      this.cand = clear;
+    } else {
+      this.cand = clear;
+      this.candFor = 0;
+    }
+    this.clearPeak = this.cand && this.candFor >= CLEAR_HOLD ? this.cand : null;
   };
 
   Spectrum.prototype.pick = function (x, y) {
@@ -352,18 +374,26 @@
     this.tone = o;
   };
 
-  Spectrum.prototype.frame = function () {
+  Spectrum.prototype.frame = function (now) {
     requestAnimationFrame(this.frame);
+    var dt = this.lastT == null ? 1 / 60 : Math.min(0.25, Math.max(0, (now - this.lastT) / 1000));
+    this.lastT = now;
     if (document.hidden) return;
     if (!this.root.isConnected) return;
-    if (this.running && !this.paused) this.read();
+    if (this.running && !this.paused) this.read(dt);
     else if (!this.running) this.demo();
     if (!this.paused) {
       this.findPeaks();
+      this.trackClear(dt);
       this.pushColumn();
     }
     this.draw();
-    this.readouts();
+    this.sinceReadout = (this.sinceReadout || 0) + dt;
+    if (this.sinceReadout >= READOUT_EVERY || this.selected !== this.shownSel) {
+      this.sinceReadout = 0;
+      this.shownSel = this.selected;
+      this.readouts();
+    }
   };
 
   Spectrum.prototype.pushColumn = function () {
@@ -505,8 +535,8 @@
       c.fillStyle = i === 0 ? '#ffffff' : '#ff9f0a';
       c.fill();
     }
-    if (this.peaks.length) {
-      var top = this.peaks[0], nt = noteOf(top.hz, this.a4);
+    if (this.clearPeak) {
+      var top = this.clearPeak, nt = noteOf(top.hz, this.a4);
       var lx = this.xOf(top.hz, p), ly = this.yOf(top.db, p) - 14;
       c.textAlign = lx > p.x + p.w - 90 ? 'right' : 'center';
       c.fillStyle = '#ffffff';
@@ -517,8 +547,8 @@
 
   Spectrum.prototype.drawSpectrogramMarks = function (p) {
     // The loudest peak: a small mark at the right edge, at its frequency.
-    if (!this.peaks.length) return;
-    var c = this.ctx, pk = this.peaks[0];
+    if (!this.clearPeak) return;
+    var c = this.ctx, pk = this.clearPeak;
     var y = this.yOfHz(pk.hz, p), x = p.x + p.w;
     c.fillStyle = '#ffffff';
     c.beginPath();
@@ -574,7 +604,7 @@
   Spectrum.prototype.readouts = function () {
     var o = this.out;
     if (o.level) o.level.textContent = isFinite(this.levelDb) ? Math.max(-120, this.levelDb).toFixed(1) : '–';
-    var pk = this.selected ? { hz: this.selected.hz } : this.peaks[0];
+    var pk = this.selected ? { hz: this.selected.hz } : this.clearPeak;
     if (pk) {
       var nt = noteOf(pk.hz, this.a4);
       if (o.peak) o.peak.textContent = fmtHz(pk.hz);
