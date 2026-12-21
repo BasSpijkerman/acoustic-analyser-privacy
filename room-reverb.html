@@ -17,35 +17,52 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="style.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Resonote: Tuner & Spectrum", "alternateName": "Resonote", "operatingSystem": "iOS, iPadOS", "applicationCategory": "MusicApplication", "description": "Measure a room's reverb time with a clap on iPhone and iPad: EDT, T20 and T30 per octave band, as ISO 3382 describes.", "url": "https://basspijkerman.github.io/acoustic-analyser-privacy/room-reverb.html", "downloadUrl": "https://apps.apple.com/app/id6804463455", "image": "https://basspijkerman.github.io/acoustic-analyser-privacy/images/icon.png", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is RT60?", "acceptedAnswer": {"@type": "Answer", "text": "The time a sound takes to fall by 60 dB after it stops: how long a room rings. Resonote measures it as EDT, T20 and T30."}}, {"@type": "Question", "name": "Can I measure room reverb with a phone?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, as an indication. Clap once and the app reads how the sound fades. It is good for comparing rooms and spots, not a certified measurement."}}, {"@type": "Question", "name": "Can I measure several spots?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Clap from spot to spot; the app averages them and shows the spread."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is reverb time, or RT60?", "acceptedAnswer": {"@type": "Answer", "text": "The time a sound takes to fade by 60 dB after it stops: how long a room rings. Resonote gives it as EDT, T20 and T30, per octave band."}}, {"@type": "Question", "name": "Can I measure reverb time with a phone?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, as an indication. A clap and a phone's microphone do not meet ISO 3382's requirements for a formal measurement, but they are good for comparing rooms, spots and changes such as a curtain or a rug."}}, {"@type": "Question", "name": "How many claps do I need?", "acceptedAnswer": {"@type": "Answer", "text": "One gives a result. For more confidence, clap again, from spot to spot: up to 18 claps, averaged per spot and then across spots, with the spread in each band."}}, {"@type": "Question", "name": "What if the clap is too loud?", "acceptedAnswer": {"@type": "Answer", "text": "If it clips the microphone, the app says so and asks you to step back."}}, {"@type": "Question", "name": "Is Resonote free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Resonote is free on iPhone and iPad, with no ads and no account."}}, {"@type": "Question", "name": "Does it need an internet connection?", "acceptedAnswer": {"@type": "Answer", "text": "No. Everything is analysed on your device, so it works offline, in a rehearsal room or a concert hall."}}, {"@type": "Question", "name": "Is there an Android version?", "acceptedAnswer": {"@type": "Answer", "text": "Not yet. Android is expected in 2027. Until then you can try the live spectrum in any browser on this site."}}]}</script>
 </head>
 <body>
 <header class="site"><div class="wrap">
 <a class="brand" href="index.html"><img src="images/icon.png" width="30" height="30" alt="">Resonote</a>
 <nav aria-label="Main"><a href="tuner.html">Tuner</a><a href="spectrum-analyzer.html">Spectrum</a><a href="room-reverb.html" aria-current="page">Reverb</a><a class="nav-try" href="live-spectrum.html">Try it live</a></nav>
 </div></header>
-<main class="wrap narrow">
+<main class="wrap">
+<section class="split flip top">
+  <div class="shot"><img src="images/reverb.jpg" width="330" height="717" alt="Resonote reverb screen with T20 per octave band and the decay curve"></div>
+  <div class="body">
 <h1>Measure reverb time with a clap</h1>
-<p class="lead">Clap your hands. Resonote shows how long the room rings, per octave band.</p>
+<p class="lead">Clap your hands. Resonote listens to the room fade and shows how long it rings, per octave band.</p>
 <div class="actions"><a class="btn" href="https://apps.apple.com/app/id6804463455"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download on the App Store</a></div>
-<figure><img src="images/reverb.jpg" width="330" height="717" loading="lazy" alt="Resonote reverb screen with T20 per octave band and the decay curve"></figure>
-<h2>What it shows</h2>
-<p>EDT, T20 and T30 per octave or third-octave band, as ISO 3382 describes, with each band's decay curve.</p>
-<h2>How to measure</h2>
-<ol>
-<li>Open the Reverb tab and stand where you would play or listen.</li>
-<li>Clap once, sharply.</li>
-<li>Keep still while the sound dies away.</li>
+<ul class="facts"><li>EDT, T20 and T30, as ISO 3382 describes</li><li>Octave or third-octave bands</li><li>Each band’s decay curve</li><li>Up to 18 claps, spot to spot, averaged</li></ul>
+<h2 class="small">How to measure</h2>
+<ol class="steps">
+<li>Stand where you, or the audience, would be. Keep the room quiet.</li>
+<li>Clap once, sharply, or pop a balloon.</li>
+<li>Stay still while the sound dies away.</li>
 </ol>
-<section class="narrow"><h2>Questions</h2>
-<details><summary>What is RT60?</summary><p>The time a sound takes to fall by 60 dB after it stops: how long a room rings. Resonote measures it as EDT, T20 and T30.</p></details>
-<details><summary>Can I measure room reverb with a phone?</summary><p>Yes, as an indication. Clap once and the app reads how the sound fades. It is good for comparing rooms and spots, not a certified measurement.</p></details>
-<details><summary>Can I measure several spots?</summary><p>Yes. Clap from spot to spot; the app averages them and shows the spread.</p></details>
+<p class="muted">A guide in the app shows where to stand and when to clap.</p>
+<div class="qa">
+<details><summary>What is reverb time, or RT60?</summary><p>The time a sound takes to fade by 60 dB after it stops: how long a room rings. Resonote gives it as EDT, T20 and T30, per octave band.</p></details>
+<details><summary>Can I measure reverb time with a phone?</summary><p>Yes, as an indication. A clap and a phone's microphone do not meet ISO 3382's requirements for a formal measurement, but they are good for comparing rooms, spots and changes such as a curtain or a rug.</p></details>
+<details><summary>How many claps do I need?</summary><p>One gives a result. For more confidence, clap again, from spot to spot: up to 18 claps, averaged per spot and then across spots, with the spread in each band.</p></details>
+<details><summary>What if the clap is too loud?</summary><p>If it clips the microphone, the app says so and asks you to step back.</p></details>
+</div>
+  </div>
 </section>
-<section class="cta"><h2>Free on iPhone and iPad</h2>
-<p>No ads, no account. Everything is analysed on your device.</p>
-<div class="actions"><a class="btn" href="https://apps.apple.com/app/id6804463455">Download on the App Store</a></div>
-<p class="muted">Android: expected in 2027.</p></section>
+
+<section class="closing">
+  <div><h3 class="qa-title">About the app</h3>
+<div class="qa">
+<details><summary>Is Resonote free?</summary><p>Yes. Resonote is free on iPhone and iPad, with no ads and no account.</p></details>
+<details><summary>Does it need an internet connection?</summary><p>No. Everything is analysed on your device, so it works offline, in a rehearsal room or a concert hall.</p></details>
+<details><summary>Is there an Android version?</summary><p>Not yet. Android is expected in 2027. Until then you can try the live spectrum in any browser on this site. <a href="live-spectrum.html">Live spectrum</a>.</p></details>
+</div></div>
+  <div class="cta">
+    <img src="images/icon.png" width="72" height="72" alt="">
+    <h2>Free on iPhone and iPad</h2>
+    <p>No ads, no account. Everything is analysed on your device.</p>
+    <div class="actions"><a class="btn" href="https://apps.apple.com/app/id6804463455"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download on the App Store</a></div>
+    <p class="muted">Android: expected in 2027.</p>
+  </div>
+</section>
 </main>
 <footer class="site"><div class="wrap">
 <div><a class="brand" href="index.html"><img src="images/icon.png" width="24" height="24" alt="">Resonote</a><p>&copy; 2026 Resonote. No tracking, no cookies, no ads.</p></div>

@@ -4,49 +4,83 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Spectrum analyzer, spectrogram and decibel meter for iPhone | Resonote</title>
-<meta name="description" content="A free spectrum analyzer, spectrogram and decibel meter for iPhone and iPad. Tap a peak to hear it. No ads, no account.">
+<meta name="description" content="A free spectrum analyzer, spectrogram and decibel meter for iPhone and iPad. Tap a peak to hear it. dB SPL with A, C and Z weighting. No ads, no account.">
 <link rel="canonical" href="https://basspijkerman.github.io/acoustic-analyser-privacy/spectrum-analyzer.html">
 <link rel="icon" href="images/icon.png">
 <meta name="theme-color" content="#050907">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Resonote">
 <meta property="og:title" content="Spectrum analyzer, spectrogram and decibel meter for iPhone | Resonote">
-<meta property="og:description" content="A free spectrum analyzer, spectrogram and decibel meter for iPhone and iPad. Tap a peak to hear it. No ads, no account.">
+<meta property="og:description" content="A free spectrum analyzer, spectrogram and decibel meter for iPhone and iPad. Tap a peak to hear it. dB SPL with A, C and Z weighting. No ads, no account.">
 <meta property="og:url" content="https://basspijkerman.github.io/acoustic-analyser-privacy/spectrum-analyzer.html">
 <meta property="og:image" content="https://basspijkerman.github.io/acoustic-analyser-privacy/images/spectrum.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="style.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Resonote: Tuner & Spectrum", "alternateName": "Resonote", "operatingSystem": "iOS, iPadOS", "applicationCategory": "MusicApplication", "description": "A free spectrum analyzer, spectrogram and decibel meter for iPhone and iPad. Tap a peak for its note and hear it as a tone. dB SPL with A, C and Z weighting.", "url": "https://basspijkerman.github.io/acoustic-analyser-privacy/spectrum-analyzer.html", "downloadUrl": "https://apps.apple.com/app/id6804463455", "image": "https://basspijkerman.github.io/acoustic-analyser-privacy/images/icon.png", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is there a free spectrum analyzer for iPhone?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Resonote is free, with no ads and no account: a live spectrum, a spectrogram and a decibel meter."}}, {"@type": "Question", "name": "What is the difference between a spectrum and a spectrogram?", "acceptedAnswer": {"@type": "Answer", "text": "A spectrum shows how loud each frequency is now. A spectrogram shows how that changes over time."}}, {"@type": "Question", "name": "Is the decibel reading accurate?", "acceptedAnswer": {"@type": "Answer", "text": "Differences are reliable. For absolute dB SPL, calibrate with a measurement microphone or a sound calibrator; until then the app shows an estimate."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Resonote: Tuner & Spectrum", "alternateName": "Resonote", "operatingSystem": "iOS, iPadOS", "applicationCategory": "MusicApplication", "description": "A free spectrum analyzer, spectrogram and decibel meter for iPhone and iPad. Tap a peak for its note and hear it as a tone. dB SPL with A, C and Z weighting, Leq, octave bands, NR and NC.", "url": "https://basspijkerman.github.io/acoustic-analyser-privacy/spectrum-analyzer.html", "downloadUrl": "https://apps.apple.com/app/id6804463455", "image": "https://basspijkerman.github.io/acoustic-analyser-privacy/images/icon.png", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can I hear a frequency from the spectrum?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Tap a peak to see its frequency, note and cents, and to hear it as a pure tone."}}, {"@type": "Question", "name": "Does iOS change what the microphone hears?", "acceptedAnswer": {"@type": "Answer", "text": "Not in Resonote. It switches off the voice processing iOS normally applies, so you see what the microphone really picks up. Wired and USB measurement microphones work too."}}, {"@type": "Question", "name": "Can I record what the microphone hears?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Record the raw signal as a lossless WAV at the device's own sample rate. The files are in the Files app."}}, {"@type": "Question", "name": "What is the difference between a spectrum and a spectrogram?", "acceptedAnswer": {"@type": "Answer", "text": "A spectrum shows how loud each frequency is right now. A spectrogram shows how that changes over time, with loudness as colour."}}, {"@type": "Question", "name": "How accurate is a phone as a decibel meter?", "acceptedAnswer": {"@type": "Answer", "text": "Differences, before and after or here and there, are reliable. The absolute level depends on the microphone: uncalibrated, Resonote shows an estimate and how far off it may be. Calibrate with a measurement microphone's file, its sensitivity in mV/Pa, or a sound calibrator. It is a useful meter, not a certified one."}}, {"@type": "Question", "name": "What are A, C and Z weighting?", "acceptedAnswer": {"@type": "Answer", "text": "Standard filters. A follows how the ear hears quiet sounds, C is flatter and used for loud sounds, Z is flat."}}, {"@type": "Question", "name": "What are Fast, Slow, Leq and L90?", "acceptedAnswer": {"@type": "Answer", "text": "Fast and Slow are how quickly the meter follows: an eighth of a second and a second. Leq is the average level over time, Lmax the highest, and L90 the level exceeded 90% of the time, a measure of background noise."}}, {"@type": "Question", "name": "Is Resonote free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Resonote is free on iPhone and iPad, with no ads and no account."}}, {"@type": "Question", "name": "Does it need an internet connection?", "acceptedAnswer": {"@type": "Answer", "text": "No. Everything is analysed on your device, so it works offline, in a rehearsal room or a concert hall."}}, {"@type": "Question", "name": "Is there an Android version?", "acceptedAnswer": {"@type": "Answer", "text": "Not yet. Android is expected in 2027. Until then you can try the live spectrum in any browser on this site."}}]}</script>
 </head>
 <body>
 <header class="site"><div class="wrap">
 <a class="brand" href="index.html"><img src="images/icon.png" width="30" height="30" alt="">Resonote</a>
 <nav aria-label="Main"><a href="tuner.html">Tuner</a><a href="spectrum-analyzer.html" aria-current="page">Spectrum</a><a href="room-reverb.html">Reverb</a><a class="nav-try" href="live-spectrum.html">Try it live</a></nav>
 </div></header>
-<main class="wrap narrow">
+<main class="wrap">
+<section class="split flip top">
+  <div class="shot"><img src="images/spectrum.jpg" width="330" height="717" alt="Resonote spectrum of a note at 440 Hz with its harmonics marked"></div>
+  <div class="body">
 <h1>Spectrum analyzer and decibel meter</h1>
-<p class="lead">See every frequency, tap a peak to hear it, and measure how loud it is.</p>
+<p class="lead">See what a sound is made of, tap a peak to hear it, and measure how loud it is.</p>
 <div class="actions"><a class="btn" href="https://apps.apple.com/app/id6804463455"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download on the App Store</a><a class="btn ghost" href="live-spectrum.html">Try it in your browser</a></div>
-<figure><img src="images/spectrum.jpg" width="330" height="717" loading="lazy" alt="Resonote spectrum of a note at 440 Hz with its harmonics marked"></figure>
-<h2>Spectrum and spectrogram</h2>
-<ul>
-<li>Tap a peak for its frequency, note and cents, and hear it as a tone.</li>
-<li>A spectrogram, also on a piano-keyboard axis.</li>
-<li>Zoom down to 0.7 Hz, or show octave bands.</li>
-</ul>
-<h2 id="meter">Decibel meter</h2>
-<p>dB SPL with A, C or Z weighting, Fast or Slow, Leq, octave bands and NR/NC ratings.</p>
-<figure><img src="images/sound-level.jpg" width="330" height="717" loading="lazy" alt="Resonote decibel meter showing 48.6 dB(A) with third-octave bars"></figure>
-<section class="narrow"><h2>Questions</h2>
-<details><summary>Is there a free spectrum analyzer for iPhone?</summary><p>Yes. Resonote is free, with no ads and no account: a live spectrum, a spectrogram and a decibel meter.</p></details>
-<details><summary>What is the difference between a spectrum and a spectrogram?</summary><p>A spectrum shows how loud each frequency is now. A spectrogram shows how that changes over time.</p></details>
-<details><summary>Is the decibel reading accurate?</summary><p>Differences are reliable. For absolute dB SPL, calibrate with a measurement microphone or a sound calibrator; until then the app shows an estimate.</p></details>
+<ul class="facts"><li>A live spectrum from 20 Hz, its peaks marked</li><li>Tap a peak: frequency, note, cents, harmonics</li><li>Hear any peak as a pure tone</li><li>Pinch to zoom, down to 0.7 Hz</li><li>1/1, 1/3, 1/6 or 1/12 octave bands</li><li>FFT 512 to 8192, finer bins in the bass</li><li>A reference spectrum for before and after</li><li>Works with measurement microphones</li></ul>
+<div class="qa">
+<details><summary>Can I hear a frequency from the spectrum?</summary><p>Yes. Tap a peak to see its frequency, note and cents, and to hear it as a pure tone.</p></details>
+<details><summary>Does iOS change what the microphone hears?</summary><p>Not in Resonote. It switches off the voice processing iOS normally applies, so you see what the microphone really picks up. Wired and USB measurement microphones work too.</p></details>
+</div>
+  </div>
 </section>
-<section class="cta"><h2>Free on iPhone and iPad</h2>
-<p>No ads, no account. Everything is analysed on your device.</p>
-<div class="actions"><a class="btn" href="https://apps.apple.com/app/id6804463455">Download on the App Store</a></div>
-<p class="muted">Android: expected in 2027.</p></section>
+
+<section class="split">
+  <div class="shot"><img src="images/spectrogram.jpg" width="330" height="717" loading="lazy" alt="Resonote spectrogram of a melody on a piano keyboard axis"></div>
+  <div class="body">
+<h2>Spectrogram</h2>
+<p>See the sound over time, on a log, linear or piano axis, in six colour scales. The piano axis has one key per semitone, so a melody or a harmonic series reads by eye.</p>
+<ul class="facts"><li>Tap the spectrogram or a key to hear it</li><li>Sideways: taller charts and a 5 s waterfall</li><li>Record the raw signal as a lossless WAV</li><li>Recordings kept in the Files app</li></ul>
+<div class="qa">
+<details><summary>What is the difference between a spectrum and a spectrogram?</summary><p>A spectrum shows how loud each frequency is right now. A spectrogram shows how that changes over time, with loudness as colour.</p></details>
+<details><summary>Can I record what the microphone hears?</summary><p>Yes. Record the raw signal as a lossless WAV at the device's own sample rate. The files are in the Files app.</p></details>
+</div>
+  </div>
+</section>
+
+<section class="split flip" id="meter">
+  <div class="shot"><img src="images/sound-level.jpg" width="330" height="717" loading="lazy" alt="Resonote decibel meter reading 48.6 dB(A) with third-octave bars"></div>
+  <div class="body">
+<h2>Decibel meter</h2>
+<p>dB SPL with A, C or Z weighting, and the levels that describe noise over time.</p>
+<ul class="facts"><li>Fast or Slow, Leq, Lmax, L90</li><li>Octave and third-octave bands</li><li>NR and NC ratings of background noise</li><li>Tones that stand out, ISO 1996-2 Annex K</li></ul>
+<div class="qa">
+<details><summary>How accurate is a phone as a decibel meter?</summary><p>Differences, before and after or here and there, are reliable. The absolute level depends on the microphone: uncalibrated, Resonote shows an estimate and how far off it may be. Calibrate with a measurement microphone's file, its sensitivity in mV/Pa, or a sound calibrator. It is a useful meter, not a certified one.</p></details>
+<details><summary>What are A, C and Z weighting?</summary><p>Standard filters. A follows how the ear hears quiet sounds, C is flatter and used for loud sounds, Z is flat.</p></details>
+<details><summary>What are Fast, Slow, Leq and L90?</summary><p>Fast and Slow are how quickly the meter follows: an eighth of a second and a second. Leq is the average level over time, Lmax the highest, and L90 the level exceeded 90% of the time, a measure of background noise.</p></details>
+</div>
+  </div>
+</section>
+
+<section class="closing">
+  <div><h3 class="qa-title">About the app</h3>
+<div class="qa">
+<details><summary>Is Resonote free?</summary><p>Yes. Resonote is free on iPhone and iPad, with no ads and no account.</p></details>
+<details><summary>Does it need an internet connection?</summary><p>No. Everything is analysed on your device, so it works offline, in a rehearsal room or a concert hall.</p></details>
+<details><summary>Is there an Android version?</summary><p>Not yet. Android is expected in 2027. Until then you can try the live spectrum in any browser on this site. <a href="live-spectrum.html">Live spectrum</a>.</p></details>
+</div></div>
+  <div class="cta">
+    <img src="images/icon.png" width="72" height="72" alt="">
+    <h2>Free on iPhone and iPad</h2>
+    <p>No ads, no account. Everything is analysed on your device.</p>
+    <div class="actions"><a class="btn" href="https://apps.apple.com/app/id6804463455"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download on the App Store</a></div>
+    <p class="muted">Android: expected in 2027.</p>
+  </div>
+</section>
 </main>
 <footer class="site"><div class="wrap">
 <div><a class="brand" href="index.html"><img src="images/icon.png" width="24" height="24" alt="">Resonote</a><p>&copy; 2026 Resonote. No tracking, no cookies, no ads.</p></div>

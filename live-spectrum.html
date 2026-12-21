@@ -17,7 +17,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="style.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Resonote live spectrum", "url": "https://basspijkerman.github.io/acoustic-analyser-privacy/live-spectrum.html", "applicationCategory": "MultimediaApplication", "operatingSystem": "Any modern web browser", "description": "A free online spectrum analyzer and spectrogram, live from the microphone, in the browser. Nothing is uploaded.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is this online spectrum analyzer free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. It runs in your browser, with no install and no account."}}, {"@type": "Question", "name": "Is my sound recorded or uploaded?", "acceptedAnswer": {"@type": "Answer", "text": "No. It is analysed in the page and goes nowhere."}}, {"@type": "Question", "name": "What does dBFS mean?", "acceptedAnswer": {"@type": "Answer", "text": "Decibels below full scale: 0 dBFS is the loudest sine the input can carry. A browser cannot show dB SPL; the app can, after calibration."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is this online spectrum analyzer free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. It runs in your browser: no install, no account."}}, {"@type": "Question", "name": "Is my sound recorded or uploaded?", "acceptedAnswer": {"@type": "Answer", "text": "No. It is analysed in this page and goes nowhere."}}, {"@type": "Question", "name": "What does dBFS mean?", "acceptedAnswer": {"@type": "Answer", "text": "Decibels relative to full scale: 0 dBFS is the loudest sine the input can carry, so every reading is negative. A browser cannot know the microphone's sensitivity, so it cannot show dB SPL; the app can, once calibrated."}}, {"@type": "Question", "name": "Why is no peak named?", "acceptedAnswer": {"@type": "Answer", "text": "A peak is named only when it stands well clear of the sound around it and holds still for a moment. Play or sing one steady note."}}, {"@type": "Question", "name": "Why does my microphone look weak in the bass?", "acceptedAnswer": {"@type": "Answer", "text": "Many built-in microphones pick up little deep bass, and some browsers filter the input. The app reads the microphone without the phone's voice processing."}}]}</script>
 </head>
 <body>
 <header class="site"><div class="wrap">
@@ -25,9 +25,11 @@
 <nav aria-label="Main"><a href="tuner.html">Tuner</a><a href="spectrum-analyzer.html">Spectrum</a><a href="room-reverb.html">Reverb</a><a class="nav-try" href="live-spectrum.html" aria-current="page">Try it live</a></nav>
 </div></header>
 <main class="wrap">
-<span class="eyebrow">Free, in your browser</span>
-<h1>Online spectrum analyzer</h1>
-<p class="lead">See what your microphone hears, live. Tap a peak to hear it.</p>
+<div class="live-head">
+<div><span class="eyebrow">Free, in your browser</span>
+<h1>Online spectrum analyzer</h1></div>
+<p class="lead">See what your microphone hears, live. Switch to the spectrogram to see it over time. Tap a peak to hear it.</p>
+</div>
 <div class="rs" data-rs-root data-view="spectrum">
   <div class="rs-top">
     <div class="rs-read">
@@ -49,21 +51,23 @@
   </div>
   <div class="rs-foot"><span data-rs="status">A demo is shown. Start the microphone to see your own sound.</span><span data-rs="rate"></span></div>
 </div>
-<div class="rs-promo">
-  <p><strong>On iPhone or iPad?</strong> The free app also measures dB SPL, tunes 36 instruments and voices, and measures room reverb.</p>
-  <a class="btn" href="https://apps.apple.com/app/id6804463455">Get the app</a>
-</div>
-<div class="narrow">
-<section class="narrow"><h2>Questions</h2>
-<details><summary>Is this online spectrum analyzer free?</summary><p>Yes. It runs in your browser, with no install and no account.</p></details>
-<details><summary>Is my sound recorded or uploaded?</summary><p>No. It is analysed in the page and goes nowhere.</p></details>
-<details><summary>What does dBFS mean?</summary><p>Decibels below full scale: 0 dBFS is the loudest sine the input can carry. A browser cannot show dB SPL; the app can, after calibration.</p></details>
+<section class="closing">
+  <div><h3 class="qa-title">Questions</h3>
+<div class="qa">
+<details><summary>Is this online spectrum analyzer free?</summary><p>Yes. It runs in your browser: no install, no account.</p></details>
+<details><summary>Is my sound recorded or uploaded?</summary><p>No. It is analysed in this page and goes nowhere.</p></details>
+<details><summary>What does dBFS mean?</summary><p>Decibels relative to full scale: 0 dBFS is the loudest sine the input can carry, so every reading is negative. A browser cannot know the microphone's sensitivity, so it cannot show dB SPL; the app can, once calibrated.</p></details>
+<details><summary>Why is no peak named?</summary><p>A peak is named only when it stands well clear of the sound around it and holds still for a moment. Play or sing one steady note.</p></details>
+<details><summary>Why does my microphone look weak in the bass?</summary><p>Many built-in microphones pick up little deep bass, and some browsers filter the input. The app reads the microphone without the phone's voice processing.</p></details>
+</div></div>
+  <div class="cta">
+    <img src="images/icon.png" width="72" height="72" alt="">
+    <h2>More in the app</h2>
+    <p>A tuner that knows your instrument, a calibrated decibel meter and room reverb. Free, no ads.</p>
+    <div class="actions"><a class="btn" href="https://apps.apple.com/app/id6804463455"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download on the App Store</a></div>
+    <p class="muted">Android: expected in 2027.</p>
+  </div>
 </section>
-</div>
-<section class="cta"><h2>Free on iPhone and iPad</h2>
-<p>No ads, no account. Everything is analysed on your device.</p>
-<div class="actions"><a class="btn" href="https://apps.apple.com/app/id6804463455">Download on the App Store</a></div>
-<p class="muted">Android: expected in 2027.</p></section>
 </main>
 <footer class="site"><div class="wrap">
 <div><a class="brand" href="index.html"><img src="images/icon.png" width="24" height="24" alt="">Resonote</a><p>&copy; 2026 Resonote. No tracking, no cookies, no ads.</p></div>
