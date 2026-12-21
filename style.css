@@ -63,7 +63,7 @@ strong{color:var(--text)}
 /* Home hero */
 .home-hero{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;padding:28px 0 10px}
 .home-hero h1{font-size:clamp(2.4rem,6.2vw,4.1rem)}
-.phones{position:relative;height:560px}
+.phones{position:relative;height:640px}
 .phones img{position:absolute;width:250px;border-radius:30px;box-shadow:0 30px 80px -20px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.07)}
 .phones img:nth-child(1){left:2%;top:60px;transform:rotate(-7deg);opacity:.92}
 .phones img:nth-child(2){left:50%;top:0;transform:translateX(-50%);z-index:2;width:270px}
@@ -172,3 +172,12 @@ footer.site a:hover{color:var(--text)}
   .rs{padding:10px;border-radius:18px}
   .rs-read b{font-size:1.3rem}
 }
+
+/* The tuner's instruments, by group */
+.insts{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px 22px;margin:18px 0 8px}
+.inst h3{font-size:.8rem;text-transform:uppercase;letter-spacing:.08em;color:var(--accent2);margin:0 0 6px}
+.chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.chips li{margin:0;padding:3px 10px;border-radius:999px;border:1px solid rgba(48,209,88,.28);background:rgba(48,209,88,.07);font-size:.86rem;line-height:1.5}
+.feature .insts{grid-template-columns:1fr 1fr}
+@media (max-width:520px){.feature .insts{grid-template-columns:1fr}}
+main.narrow{padding-top:72px}

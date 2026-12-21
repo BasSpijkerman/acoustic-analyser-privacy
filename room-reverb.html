@@ -3,62 +3,53 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Measure room reverb time (RT60) with a clap | Reverb time app for iPhone | Resonote</title>
-<meta name="description" content="Measure how long a room rings with your iPhone: clap once and see EDT, T20 and T30 per band, and what the room suits. Free, no account.">
+<title>Measure room reverb time (RT60) with a clap on iPhone | Resonote</title>
+<meta name="description" content="Measure a room's reverb time with a clap: EDT, T20 and T30 per octave band on iPhone and iPad. Free, no ads, no account.">
 <link rel="canonical" href="https://basspijkerman.github.io/acoustic-analyser-privacy/room-reverb.html">
 <link rel="icon" href="images/icon.png">
+<meta name="theme-color" content="#050907">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Resonote">
-<meta property="og:title" content="Measure room reverb time (RT60) with a clap | Reverb time app for iPhone | Resonote">
-<meta property="og:description" content="Measure how long a room rings with your iPhone: clap once and see EDT, T20 and T30 per band, and what the room suits. Free, no account.">
+<meta property="og:title" content="Measure room reverb time (RT60) with a clap on iPhone | Resonote">
+<meta property="og:description" content="Measure a room's reverb time with a clap: EDT, T20 and T30 per octave band on iPhone and iPad. Free, no ads, no account.">
 <meta property="og:url" content="https://basspijkerman.github.io/acoustic-analyser-privacy/room-reverb.html">
 <meta property="og:image" content="https://basspijkerman.github.io/acoustic-analyser-privacy/images/reverb.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#050907">
 <link rel="stylesheet" href="style.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Resonote", "alternateName": "Resonote: Spectrum Analyzer", "operatingSystem": "iOS", "applicationCategory": "MusicApplication", "description": "Measure how long a room rings with your iPhone. Clap or pop a balloon and Resonote shows EDT, T20 and T30 per octave band, and a Musician view of what the room suits. Free, no account.", "url": "https://basspijkerman.github.io/acoustic-analyser-privacy/room-reverb.html", "downloadUrl": "https://apps.apple.com/app/id6804463455", "image": "https://basspijkerman.github.io/acoustic-analyser-privacy/images/icon.png", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is RT60?", "acceptedAnswer": {"@type": "Answer", "text": "RT60 is the time it takes a sound to fall by 60 decibels after the source stops. It is the usual number for how long a room rings. Resonote measures the decay times EDT, T20 and T30, which are different slices of the same fall."}}, {"@type": "Question", "name": "What are EDT, T20 and T30?", "acceptedAnswer": {"@type": "Answer", "text": "EDT is the early decay time, from the first 10 dB of the fall. T20 and T30 fit the fall over a longer stretch (20 and 30 dB) and scale it up to 60 dB. Resonote shows each per octave or third-octave band."}}, {"@type": "Question", "name": "Can I measure room reverb with a phone?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, as an indication. Clap once, or pop a balloon, and the app reads how the sound fades. A clap or a balloon is not as controlled as the source ISO 3382 asks for, and a phone microphone adds error of its own. Treat the result as a good guide, not a certified measurement."}}, {"@type": "Question", "name": "Where do I stand and when do I clap?", "acceptedAnswer": {"@type": "Answer", "text": "The app has a step-by-step guide. In short: stand where you or the audience would be, hold the phone steady and clap once sharply when the app is ready. Then keep still while the sound dies away. If the app says the clap was too loud (it may clip), step back and try again."}}, {"@type": "Question", "name": "How long should a room ring?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on the room's size and its use. The Musician view judges your result for the size of the room and says whether it is dry, in range or live."}}, {"@type": "Question", "name": "Can I measure several spots?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Clap from spot to spot, up to 18 claps. The app averages per spot and then across spots, and shows the spread in each band."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Resonote: Tuner & Spectrum", "alternateName": "Resonote", "operatingSystem": "iOS, iPadOS", "applicationCategory": "MusicApplication", "description": "Measure a room's reverb time with a clap on iPhone and iPad: EDT, T20 and T30 per octave band, as ISO 3382 describes.", "url": "https://basspijkerman.github.io/acoustic-analyser-privacy/room-reverb.html", "downloadUrl": "https://apps.apple.com/app/id6804463455", "image": "https://basspijkerman.github.io/acoustic-analyser-privacy/images/icon.png", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is RT60?", "acceptedAnswer": {"@type": "Answer", "text": "The time a sound takes to fall by 60 dB after it stops: how long a room rings. Resonote measures it as EDT, T20 and T30."}}, {"@type": "Question", "name": "Can I measure room reverb with a phone?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, as an indication. Clap once and the app reads how the sound fades. It is good for comparing rooms and spots, not a certified measurement."}}, {"@type": "Question", "name": "Can I measure several spots?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Clap from spot to spot; the app averages them and shows the spread."}}]}</script>
 </head>
 <body>
 <header class="site"><div class="wrap">
 <a class="brand" href="index.html"><img src="images/icon.png" width="30" height="30" alt="">Resonote</a>
-<nav aria-label="Main"><a href="tuner.html">Tuner</a><a href="timpani-tuner.html">Timpani</a><a href="spectrum-analyzer.html">Spectrum</a><a href="room-reverb.html" aria-current="page">Reverb</a><a class="nav-try" href="live-spectrum.html">Try it live</a></nav>
+<nav aria-label="Main"><a href="tuner.html">Tuner</a><a href="spectrum-analyzer.html">Spectrum</a><a href="room-reverb.html" aria-current="page">Reverb</a><a class="nav-try" href="live-spectrum.html">Try it live</a></nav>
 </div></header>
 <main class="wrap narrow">
 <h1>Measure reverb time with a clap</h1>
-<p class="lead">Clap your hands. Resonote listens to the room fade and shows how long it rings, for each octave band.</p>
-<p><a class="btn" href="https://apps.apple.com/app/id6804463455">Download on the App Store</a></p><figure><img src="images/reverb.jpg" width="330" height="717" loading="lazy" alt="Resonote reverb screen with T20 per octave band as bars and the decay curve under them"></figure>
-<h2>What it measures</h2>
-<p>Reverberation time (often called RT60) is how long sound takes to fade away in a room. Resonote evaluates the decay as ISO 3382 describes it, and shows:</p>
-<ul>
-<li><strong>EDT</strong>, the early decay time.</li>
-<li><strong>T20</strong> and <strong>T30</strong>, the decay fitted over a longer stretch.</li>
-<li>All per octave or third-octave band, with each band's decay curve.</li>
-</ul>
-<p>This is the Acoustician view. It shows the numbers.</p>
-<h2>The Musician view</h2>
-<p>Most players do not want a table. The Musician view says in words how long a note rings on, and whether low and high notes ring longer or shorter than they should. It judges that for the size of the room and gives tips.</p>
-<figure><img src="images/reverb-musician.jpg" width="330" height="717" loading="lazy" alt="Resonote Musician view: In range for its size, a note rings on for about 0.9 seconds, with scales for reverberation and for low and high notes"></figure>
+<p class="lead">Clap your hands. Resonote shows how long the room rings, per octave band.</p>
+<div class="actions"><a class="btn" href="https://apps.apple.com/app/id6804463455"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download on the App Store</a></div>
+<figure><img src="images/reverb.jpg" width="330" height="717" loading="lazy" alt="Resonote reverb screen with T20 per octave band and the decay curve"></figure>
+<h2>What it shows</h2>
+<p>EDT, T20 and T30 per octave or third-octave band, as ISO 3382 describes, with each band's decay curve.</p>
 <h2>How to measure</h2>
 <ol>
-<li>Open the Reverb tab and follow its guide. Set the room's size so the Musician view can judge the result.</li>
-<li>Stand where you or the audience would be. Keep the room quiet.</li>
-<li>Start a measurement. Clap once, sharply, or pop a balloon.</li>
-<li>Stay still while the sound dies away. The app then shows the decay.</li>
-<li>For more confidence, clap again. You can clap from spot to spot, up to 18 claps. The app averages per spot, then across spots, with the spread in each band.</li>
+<li>Open the Reverb tab and stand where you would play or listen.</li>
+<li>Clap once, sharply.</li>
+<li>Keep still while the sound dies away.</li>
 </ol>
-<p>The app has a built-in step-by-step guide that shows where to stand and when to clap. If the clap is so loud that it clips, the app tells you to step back.</p>
-<h2>How far to trust it</h2>
-<p>It is an indication, not a compliant ISO 3382 measurement. A hand clap or a balloon does not meet the standard's requirements for the source, and a phone's microphone adds error of its own. Use it to compare rooms, spots and changes (a curtain, a rug, a different seat), and to get a feel for the room.</p>
-<section><h2>Questions people ask</h2><details><summary>What is RT60?</summary><p>RT60 is the time it takes a sound to fall by 60 decibels after the source stops. It is the usual number for how long a room rings. Resonote measures the decay times EDT, T20 and T30, which are different slices of the same fall.</p></details><details><summary>What are EDT, T20 and T30?</summary><p>EDT is the early decay time, from the first 10 dB of the fall. T20 and T30 fit the fall over a longer stretch (20 and 30 dB) and scale it up to 60 dB. Resonote shows each per octave or third-octave band.</p></details><details><summary>Can I measure room reverb with a phone?</summary><p>Yes, as an indication. Clap once, or pop a balloon, and the app reads how the sound fades. A clap or a balloon is not as controlled as the source ISO 3382 asks for, and a phone microphone adds error of its own. Treat the result as a good guide, not a certified measurement.</p></details><details><summary>Where do I stand and when do I clap?</summary><p>The app has a step-by-step guide. In short: stand where you or the audience would be, hold the phone steady and clap once sharply when the app is ready. Then keep still while the sound dies away. If the app says the clap was too loud (it may clip), step back and try again.</p></details><details><summary>How long should a room ring?</summary><p>It depends on the room's size and its use. The Musician view judges your result for the size of the room and says whether it is dry, in range or live.</p></details><details><summary>Can I measure several spots?</summary><p>Yes. Clap from spot to spot, up to 18 claps. The app averages per spot and then across spots, and shows the spread in each band.</p></details></section>
+<section class="narrow"><h2>Questions</h2>
+<details><summary>What is RT60?</summary><p>The time a sound takes to fall by 60 dB after it stops: how long a room rings. Resonote measures it as EDT, T20 and T30.</p></details>
+<details><summary>Can I measure room reverb with a phone?</summary><p>Yes, as an indication. Clap once and the app reads how the sound fades. It is good for comparing rooms and spots, not a certified measurement.</p></details>
+<details><summary>Can I measure several spots?</summary><p>Yes. Clap from spot to spot; the app averages them and shows the spread.</p></details>
+</section>
 <section class="cta"><h2>Free on iPhone and iPad</h2>
-<p>Free, no ads, no account. All analysis happens on your phone.</p>
+<p>No ads, no account. Everything is analysed on your device.</p>
 <div class="actions"><a class="btn" href="https://apps.apple.com/app/id6804463455">Download on the App Store</a></div>
-<p class="muted">Android: coming to Google Play.</p></section>
+<p class="muted">Android: expected in 2027.</p></section>
 </main>
 <footer class="site"><div class="wrap">
 <div><a class="brand" href="index.html"><img src="images/icon.png" width="24" height="24" alt="">Resonote</a><p>&copy; 2026 Resonote. No tracking, no cookies, no ads.</p></div>
-<nav class="foot-links" aria-label="Footer"><a href="tuner.html">Tuner</a><a href="timpani-tuner.html">Timpani tuner</a><a href="spectrum-analyzer.html">Spectrum analyzer</a><a href="live-spectrum.html">Live spectrum</a><a href="room-reverb.html">Room reverb</a><a href="privacy.html">Privacy</a><a href="support.html">Support</a></nav>
+<nav class="foot-links" aria-label="Footer"><a href="tuner.html">Tuner</a><a href="spectrum-analyzer.html">Spectrum analyzer</a><a href="live-spectrum.html">Live spectrum</a><a href="room-reverb.html">Room reverb</a><a href="privacy.html">Privacy</a><a href="support.html">Support</a></nav>
 </div></footer>
 </body>
 </html>
