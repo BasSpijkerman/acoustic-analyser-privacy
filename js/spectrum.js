@@ -20,11 +20,11 @@
   var CLEAR_DB = 20; // a peak this far over the levels around it is clear
   var CLEAR_HOLD = 0.3; // s a clear peak must hold before it is named
   var NOTE_NAMES = ['C', 'C♯', 'D', 'E♭', 'E', 'F', 'F♯', 'G', 'A♭', 'A', 'B♭', 'B'];
-  // The app's own spectrogram scale, dark form (lib/ui/colormap.dart).
+  // The app's own spectrogram scale, light form (lib/ui/colormap.dart).
   var RAMP = [
-    0x00110c, 0x011f17, 0x012e22, 0x023d2d, 0x054e38, 0x0b5f42, 0x03714a,
-    0x108352, 0x0c9657, 0x0aa959, 0x0dbe58, 0x2fd058, 0x9ed54d, 0xd7d965,
-    0xfde190, 0xfff3e6
+    0xf5fdf6, 0xddefe0, 0xc6e1c9, 0xa6d7ab, 0x77cf84, 0x34c759, 0x1eb55f,
+    0x07a360, 0x139060, 0x0b7e5a, 0x076d53, 0x065c4a, 0x064c40, 0x013d35,
+    0x022e2a, 0x00201f
   ];
   var LUT = buildLut(RAMP, 256);
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -163,7 +163,7 @@
       self.time = new Float32Array(an.fftSize);
       self.running = true;
       var sc = self.spec.getContext('2d');
-      sc.fillStyle = '#00110c';
+      sc.fillStyle = '#f5fdf6';
       sc.fillRect(0, 0, self.spec.width, self.spec.height);
       self.root.classList.add('is-live');
       if (self.out.rate) self.out.rate.textContent = (self.fs / 1000).toFixed(1) + ' kHz · FFT ' + FFT;
@@ -235,7 +235,7 @@
     this.spec.width = Math.max(1, sw);
     this.spec.height = Math.max(1, sh);
     var sctx = this.spec.getContext('2d');
-    sctx.fillStyle = '#00110c';
+    sctx.fillStyle = '#f5fdf6';
     sctx.fillRect(0, 0, sw, sh);
     if (old) sctx.drawImage(old, 0, 0, sw, sh);
     this.specCol = sctx.createImageData(1, Math.max(1, sh));
@@ -434,14 +434,14 @@
       c.imageSmoothingEnabled = false;
       c.drawImage(this.spec, p.x, p.y, p.w, p.h);
     } else {
-      c.fillStyle = 'rgba(0,0,0,.35)';
+      c.fillStyle = '#fbfcfb';
       c.fillRect(p.x, p.y, p.w, p.h);
     }
 
     // Grid and axes.
-    c.strokeStyle = 'rgba(255,255,255,.07)';
+    c.strokeStyle = '#e3e8e5';
     c.lineWidth = 1;
-    c.fillStyle = 'rgba(214,232,220,.55)';
+    c.fillStyle = '#5c6962';
     if (this.view === 'spectrum') {
       c.textAlign = 'center';
       for (var i = 0; i < GRID_HZ.length; i++) {
@@ -466,7 +466,7 @@
       this.drawTrace(p);
     } else {
       c.textAlign = 'right';
-      c.strokeStyle = 'rgba(255,255,255,.10)';
+      c.strokeStyle = 'rgba(18,26,22,.12)';
       for (var j = 0; j < GRID_HZ.length; j++) {
         var fj = GRID_HZ[j];
         if (fj > this.fMax() * 1.001) continue;
@@ -517,11 +517,11 @@
     fill.lineTo(p.x, p.y + p.h);
     fill.closePath();
     var g = c.createLinearGradient(0, p.y, 0, p.y + p.h);
-    g.addColorStop(0, 'rgba(48,209,88,.32)');
-    g.addColorStop(1, 'rgba(48,209,88,.02)');
+    g.addColorStop(0, 'rgba(52,199,89,.34)');
+    g.addColorStop(1, 'rgba(52,199,89,.10)');
     c.fillStyle = g;
     c.fill(fill);
-    c.strokeStyle = '#4ade80';
+    c.strokeStyle = '#1f9d4d';
     c.lineWidth = 1.5;
     c.lineJoin = 'round';
     c.stroke(path);
@@ -532,14 +532,14 @@
       var x = this.xOf(pk.hz, p), y2 = this.yOf(pk.db, p);
       c.beginPath();
       c.arc(x, y2, i === 0 ? 4.5 : 3.5, 0, Math.PI * 2);
-      c.fillStyle = i === 0 ? '#ffffff' : '#ff9f0a';
+      c.fillStyle = i === 0 ? '#0a62c4' : '#f08c00';
       c.fill();
     }
     if (this.clearPeak) {
       var top = this.clearPeak, nt = noteOf(top.hz, this.a4);
       var lx = this.xOf(top.hz, p), ly = this.yOf(top.db, p) - 14;
       c.textAlign = lx > p.x + p.w - 90 ? 'right' : 'center';
-      c.fillStyle = '#ffffff';
+      c.fillStyle = '#121a16';
       c.font = '600 12px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
       c.fillText(fmtHz(top.hz) + '  ' + nt.name, lx, Math.max(p.y + 8, ly));
     }
@@ -550,7 +550,7 @@
     if (!this.clearPeak) return;
     var c = this.ctx, pk = this.clearPeak;
     var y = this.yOfHz(pk.hz, p), x = p.x + p.w;
-    c.fillStyle = '#ffffff';
+    c.fillStyle = '#121a16';
     c.beginPath();
     c.moveTo(x + 1, y); c.lineTo(x + 7, y - 4); c.lineTo(x + 7, y + 4);
     c.fill();
@@ -569,7 +569,7 @@
     var label = fmtHz(hz) + '  ' + nt.name + ' ' + fmtCents(nt.cents);
     c.font = '600 12px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
     var w = c.measureText(label).width + 14;
-    c.strokeStyle = 'rgba(10,132,255,.85)';
+    c.strokeStyle = '#0a62c4';
     c.lineWidth = 1;
     var bx, by;
     if (sg) {
@@ -583,7 +583,7 @@
       bx = Math.min(Math.max(x - w / 2, p.x), p.x + p.w - w);
       by = p.y + p.h - 26;
     }
-    c.fillStyle = 'rgba(10,132,255,.92)';
+    c.fillStyle = '#0a62c4';
     roundRect(c, bx, by, w, 20, 6);
     c.fill();
     c.fillStyle = '#fff';
