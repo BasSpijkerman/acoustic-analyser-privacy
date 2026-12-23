@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Online spectrum analyzer: gratis en live in je browser | Resonote</title>
+<meta name="description" content="Een gratis online spectrum analyzer en spectrogram, live van je microfoon. Tik op een piek om hem te horen. Niets installeren, niets wordt geüpload.">
+<link rel="canonical" href="https://resonote.org/nl/live-spectrum.html">
+<link rel="alternate" hreflang="en" href="https://resonote.org/live-spectrum.html">
+<link rel="alternate" hreflang="nl" href="https://resonote.org/nl/live-spectrum.html">
+<link rel="alternate" hreflang="x-default" href="https://resonote.org/live-spectrum.html">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="192x192" href="/images/icon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="apple-itunes-app" content="app-id=6804463455">
+<meta name="msvalidate.01" content="3B84C83B5009309762B16125ACF50600">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Resonote">
+<meta property="og:title" content="Online spectrum analyzer: gratis en live in je browser | Resonote">
+<meta property="og:description" content="Een gratis online spectrum analyzer en spectrogram, live van je microfoon. Tik op een piek om hem te horen. Niets installeren, niets wordt geüpload.">
+<meta property="og:url" content="https://resonote.org/nl/live-spectrum.html">
+<meta property="og:image" content="https://resonote.org/images/spectrum.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Resonote live spectrum", "url": "https://resonote.org/nl/live-spectrum.html", "applicationCategory": "MultimediaApplication", "operatingSystem": "Elke moderne webbrowser", "inLanguage": "nl", "description": "Een gratis online spectrum analyzer en spectrogram, live van de microfoon, in de browser. Er wordt niets geüpload.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is deze online spectrum analyzer gratis?", "acceptedAnswer": {"@type": "Answer", "text": "Ja. Hij werkt in je browser: niets installeren, geen account."}}, {"@type": "Question", "name": "Wordt mijn geluid opgenomen of geüpload?", "acceptedAnswer": {"@type": "Answer", "text": "Nee. Het wordt op deze pagina geanalyseerd en gaat nergens heen."}}, {"@type": "Question", "name": "Wat betekent dBFS?", "acceptedAnswer": {"@type": "Answer", "text": "Decibel ten opzichte van volle uitsturing: 0 dBFS is de hardste sinus die de ingang aankan, dus elke waarde is negatief. Een browser weet niet hoe gevoelig de microfoon is en kan dus geen dB SPL tonen. De app kan dat wel, als hij gekalibreerd is."}}, {"@type": "Question", "name": "Waarom staat er geen noot bij de piek?", "acceptedAnswer": {"@type": "Answer", "text": "Een piek krijgt pas een naam als hij duidelijk boven het geluid eromheen uitkomt en even stilstaat. Speel of zing één rustige noot."}}, {"@type": "Question", "name": "Waarom pakt mijn microfoon zo weinig bas op?", "acceptedAnswer": {"@type": "Answer", "text": "Veel ingebouwde microfoons vangen weinig diepe bas op, en sommige browsers filteren het signaal. De app leest de microfoon zonder de spraakbewerking van de telefoon."}}]}</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="brand" href="index.html"><img src="../images/icon.png" width="40" height="40" alt="">Resonote</a>
+<nav aria-label="Hoofdmenu"><a href="stemapparaat.html">Stemapparaat</a><a href="decibelmeter-spectrum.html">Spectrum</a><a href="nagalmtijd.html">Nagalm</a><a href="../sponsor.html">Sponsor</a><a class="nav-try" href="live-spectrum.html" aria-current="page">Probeer het live</a><a class="nav-lang" href="../live-spectrum.html" lang="en" hreflang="en" aria-label="English" title="English">EN</a></nav>
+</div></header>
+<main class="wrap">
+<div class="live-head">
+<div><span class="eyebrow">Gratis, in je browser</span>
+<h1>Online spectrum analyzer</h1></div>
+<p class="lead">Zie live wat je microfoon hoort. Kies het spectrogram om het geluid in de tijd te zien. Tik op een piek om hem te horen.</p>
+</div>
+<div class="rs" data-rs-root data-view="spectrum">
+  <div class="rs-top">
+    <div class="rs-read">
+      <div><small>Niveau, dBFS</small><b data-rs="level">–</b></div>
+      <div><small>Piek</small><b data-rs="peak">–</b></div>
+      <div><small>Noot</small><b class="note" data-rs="note">–</b></div>
+    </div>
+    <div class="rs-controls">
+      <div class="seg" role="group" aria-label="Weergave"><button type="button" data-rs-view="spectrum" aria-pressed="true">Spectrum</button><button type="button" data-rs-view="spectrogram" aria-pressed="false">Spectrogram</button></div>
+      <button type="button" class="rs-btn" data-rs="pause" aria-pressed="false">Pauze</button>
+    </div>
+  </div>
+  <div class="rs-chart-wrap">
+    <canvas class="rs-chart" role="img" aria-label="Live spectrum van de microfoon"></canvas>
+    <div class="rs-start">
+      <button type="button" class="btn" data-rs="start"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>Start de microfoon</button>
+      <p>Het geluid wordt op deze pagina geanalyseerd en gaat nergens heen.</p>
+    </div>
+  </div>
+  <div class="rs-foot"><span data-rs="status">Je ziet een voorbeeld. Start de microfoon om je eigen geluid te zien.</span><span data-rs="rate"></span></div>
+</div>
+<section class="closing">
+  <div><h3 class="qa-title">Vragen</h3>
+<div class="qa">
+<details><summary>Is deze online spectrum analyzer gratis?</summary><p>Ja. Hij werkt in je browser: niets installeren, geen account.</p></details>
+<details><summary>Wordt mijn geluid opgenomen of geüpload?</summary><p>Nee. Het wordt op deze pagina geanalyseerd en gaat nergens heen.</p></details>
+<details><summary>Wat betekent dBFS?</summary><p>Decibel ten opzichte van volle uitsturing: 0 dBFS is de hardste sinus die de ingang aankan, dus elke waarde is negatief. Een browser weet niet hoe gevoelig de microfoon is en kan dus geen dB SPL tonen. De app kan dat wel, als hij gekalibreerd is.</p></details>
+<details><summary>Waarom staat er geen noot bij de piek?</summary><p>Een piek krijgt pas een naam als hij duidelijk boven het geluid eromheen uitkomt en even stilstaat. Speel of zing één rustige noot.</p></details>
+<details><summary>Waarom pakt mijn microfoon zo weinig bas op?</summary><p>Veel ingebouwde microfoons vangen weinig diepe bas op, en sommige browsers filteren het signaal. De app leest de microfoon zonder de spraakbewerking van de telefoon.</p></details>
+</div></div>
+  <div class="cta">
+    <img src="../images/icon.png" width="72" height="72" alt="">
+    <h2>Meer in de app</h2>
+    <p>Een stemapparaat dat je instrument kent, een decibelmeter die je kunt kalibreren en nagalmtijd. Gratis, zonder reclame.</p>
+    <div class="actions"><a class="btn" href="https://apps.apple.com/nl/app/resonote-spectrum-analyzer/id6804463455"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download in de App Store</a></div>
+    <p class="muted">Android: verwacht in 2027.</p>
+  </div>
+</section>
+</main>
+<footer class="site"><div class="wrap">
+<div><a class="brand" href="index.html"><img src="../images/icon.png" width="24" height="24" alt="">Resonote</a><p>&copy; 2026 Resonote. Geen tracking, geen cookies, geen reclame.</p></div>
+<nav class="foot-links" aria-label="Voettekst"><a href="stemapparaat.html">Stemapparaat</a><a href="decibelmeter-spectrum.html">Decibelmeter en spectrum</a><a href="live-spectrum.html">Live spectrum</a><a href="nagalmtijd.html">Nagalmtijd</a><a href="../sponsor.html">Sponsor en contact (Engels)</a><a href="../privacy.html">Privacy (Engels)</a><a href="../support.html">Hulp (Engels)</a></nav>
+</div></footer>
+<script src="../js/spectrum.js" defer></script>
+</body>
+</html>

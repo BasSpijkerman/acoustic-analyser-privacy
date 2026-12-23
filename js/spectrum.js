@@ -19,6 +19,29 @@
   var READOUT_EVERY = 0.4; // s between updates of the figures above the chart
   var CLEAR_DB = 20; // a peak this far over the levels around it is clear
   var CLEAR_HOLD = 0.3; // s a clear peak must hold before it is named
+  // The page's language: its words, and the decimal comma in Dutch.
+  var NL = document.documentElement.lang === 'nl';
+  var TEXT = NL ? {
+    none: 'Deze browser kan de microfoon hier niet openen. Probeer een recente Safari, Chrome, Edge of Firefox.',
+    asking: 'Toestemming vragen voor de microfoon…',
+    listening: 'Luistert. Tik op een piek om hem te horen. Niets verlaat je browser.',
+    refused: 'De microfoon is geweigerd. Sta hem toe in de adresbalk en probeer het opnieuw.',
+    failed: 'De microfoon kon niet worden geopend: ',
+    resume: 'Verder', pause: 'Pauze', now: 'nu', time: '← tijd'
+  } : {
+    none: 'This browser cannot open the microphone here. Try a recent Safari, Chrome, Edge or Firefox.',
+    asking: 'Asking for the microphone…',
+    listening: 'Listening. Tap a peak to hear it. Nothing leaves your browser.',
+    refused: 'The microphone was refused. Allow it in the address bar and try again.',
+    failed: 'The microphone could not be opened: ',
+    resume: 'Resume', pause: 'Pause', now: 'now', time: '← time'
+  };
+
+  function fixed(x, digits) {
+    var t = x.toFixed(digits);
+    return NL ? t.replace('.', ',') : t;
+  }
+
   var NOTE_NAMES = ['C', 'C♯', 'D', 'E♭', 'E', 'F', 'F♯', 'G', 'A♭', 'A', 'B♭', 'B'];
   // The app's own spectrogram scale, light form (lib/ui/colormap.dart).
   var RAMP = [
@@ -54,10 +77,10 @@
   }
 
   function fmtHz(hz) {
-    if (hz >= 10000) return (hz / 1000).toFixed(1) + ' kHz';
-    if (hz >= 1000) return (hz / 1000).toFixed(2) + ' kHz';
-    if (hz >= 100) return hz.toFixed(1) + ' Hz';
-    return hz.toFixed(2) + ' Hz';
+    if (hz >= 10000) return fixed(hz / 1000, 1) + ' kHz';
+    if (hz >= 1000) return fixed(hz / 1000, 2) + ' kHz';
+    if (hz >= 100) return fixed(hz, 1) + ' Hz';
+    return fixed(hz, 2) + ' Hz';
   }
 
   function fmtCents(c) {
@@ -136,10 +159,10 @@
     var self = this;
     if (this.running) return;
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-      this.status('This browser cannot open the microphone here. Try a recent Safari, Chrome, Edge or Firefox.');
+      this.status(TEXT.none);
       return;
     }
-    this.status('Asking for the microphone…');
+    this.status(TEXT.asking);
     navigator.mediaDevices.getUserMedia({
       audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false, channelCount: 1 }
     }).then(function (stream) {
@@ -166,13 +189,13 @@
       sc.fillStyle = '#f5fdf6';
       sc.fillRect(0, 0, self.spec.width, self.spec.height);
       self.root.classList.add('is-live');
-      if (self.out.rate) self.out.rate.textContent = (self.fs / 1000).toFixed(1) + ' kHz · FFT ' + FFT;
-      self.status('Listening. Tap a peak to hear it. Nothing leaves your browser.');
+      if (self.out.rate) self.out.rate.textContent = fixed(self.fs / 1000, 1) + ' kHz · FFT ' + FFT;
+      self.status(TEXT.listening);
       if (ac.state === 'suspended') ac.resume();
     }).catch(function (err) {
       self.status(err && err.name === 'NotAllowedError'
-        ? 'The microphone was refused. Allow it in the address bar and try again.'
-        : 'The microphone could not be opened: ' + (err && err.message ? err.message : err));
+        ? TEXT.refused
+        : TEXT.failed + (err && err.message ? err.message : err));
     });
   };
 
@@ -180,7 +203,7 @@
     if (!this.running) return;
     this.paused = !this.paused;
     this.btnPause.setAttribute('aria-pressed', this.paused ? 'true' : 'false');
-    this.btnPause.textContent = this.paused ? 'Resume' : 'Pause';
+    this.btnPause.textContent = this.paused ? TEXT.resume : TEXT.pause;
   };
 
   // The chart's plot area, in CSS pixels.
@@ -474,9 +497,9 @@
         c.beginPath(); c.moveTo(p.x, yj); c.lineTo(p.x + p.w, yj); c.stroke();
         c.fillText(GRID_LABEL[j], p.x - 6, Math.min(Math.max(yj, p.y + 5), p.y + p.h - 5));
       }
-      c.fillText('now', p.x + p.w, p.y + p.h + 13);
+      c.fillText(TEXT.now, p.x + p.w, p.y + p.h + 13);
       c.textAlign = 'left';
-      c.fillText('← time', p.x, p.y + p.h + 13);
+      c.fillText(TEXT.time, p.x, p.y + p.h + 13);
       c.save();
       c.translate(10, p.y + p.h / 2);
       c.rotate(-Math.PI / 2);
@@ -603,7 +626,7 @@
 
   Spectrum.prototype.readouts = function () {
     var o = this.out;
-    if (o.level) o.level.textContent = isFinite(this.levelDb) ? Math.max(-120, this.levelDb).toFixed(1) : '–';
+    if (o.level) o.level.textContent = isFinite(this.levelDb) ? fixed(Math.max(-120, this.levelDb), 1) : '–';
     var pk = this.selected ? { hz: this.selected.hz } : this.clearPeak;
     if (pk) {
       var nt = noteOf(pk.hz, this.a4);
